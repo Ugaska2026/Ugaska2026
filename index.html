@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UGASKA BET</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #080b10;
+      color: white;
+    }
+
+    header {
+      background: #10151d;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #252c36;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #00e676;
+    }
+
+    .balance {
+      background: #18221d;
+      color: #00e676;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .hero {
+      padding: 25px 18px;
+      text-align: center;
+      background: linear-gradient(135deg, #101a15, #080b10);
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #aab2bd;
+    }
+
+    .container {
+      padding: 18px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .title {
+      font-size: 21px;
+      margin-bottom: 14px;
+    }
+
+    .match {
+      background: #11161e;
+      border: 1px solid #252d38;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .league {
+      background: #181e27;
+      padding: 10px 14px;
+      color: #9da7b3;
+      font-size: 13px;
+    }
+
+    .teams {
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .team {
+      width: 35%;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .vs {
+      color: #89929e;
+      font-size: 13px;
+    }
+
+    .odds {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+
+    .odd {
+      border: 1px solid #303947;
+      background: #1a2029;
+      color: white;
+      padding: 12px 5px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .odd:hover,
+    .odd.selected {
+      background: #00a94f;
+      border-color: #00e676;
+    }
+
+    .odd small {
+      display: block;
+      color: #9fa8b3;
+      margin-bottom: 4px;
+    }
+
+    .odd.selected small {
+      color: white;
+    }
+
+    .bet-slip {
+      margin-top: 25px;
+      background: #11161e;
+      border: 1px solid #29323e;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .selection {
+      background: #1a2029;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+      color: #dce2e8;
+    }
+
+    .empty {
+      color: #89929e;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .stake {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      background: #080b10;
+      border: 1px solid #39424f;
+      color: white;
+      border-radius: 7px;
+      outline: none;
+    }
+
+    .place {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #00c853;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .place:hover {
+      background: #00a844;
+    }
+
+    footer {
+      text-align: center;
+      color: #6f7884;
+      padding: 30px 15px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">UGASKA<span>BET</span></div>
+  <div class="balance">Balance: $<span id="balance">1000.00</span></div>
+</header>
+
+<section class="hero">
+  <h1>⚽ UGASKA BET</h1>
+  <p>Choose your match and select your odds</p>
+</section>
+
+<div class="container">
+
+  <h2 class="title">🔥 Today's Matches</h2>
+
+  <div class="match">
+    <div class="league">Premier League • 20:00</div>
+
+    <div class="teams">
+      <div class="team">Team A</div>
+      <div class="vs">VS</div>
+      <div class="team">Team B</div>
+    </div>
+
+    <div class="odds">
+      <button class="odd" onclick="selectOdd(this, 'Team A Win', 1.85)">
+        <small>1</small>1.85
+      </button>
+
+      <button class="odd" onclick="selectOdd(this, 'Draw', 3.40)">
+        <small>X</small>3.40
+      </button>
+
+      <button class="odd" onclick="selectOdd(this, 'Team B Win', 2.10)">
+        <small>2</small>2.10
+      </button>
+    </div>
+  </div>
+
+
+  <div class="match">
+    <div class="league">Champions League • 21:30</div>
+
+    <div class="teams">
+      <div class="team">Team C</div>
+      <div class="vs">VS</div>
+      <div class="team">Team D</div>
+    </div>
+
+    <div class="odds">
+      <button class="odd" onclick="selectOdd(this, 'Team C Win', 1.70)">
+        <small>1</small>1.70
+      </button>
+
+      <button class="odd" onclick="selectOdd(this, 'Draw', 3.60)">
+        <small>X</small>3.60
+      </button>
+
+      <button class="odd" onclick="selectOdd(this, 'Team D Win', 2.40)">
+        <small>2</small>2.40
+      </button>
+    </div>
+  </div>
+
+
+  <div class="match">
+    <div class="league">La Liga • 22:00</div>
+
+    <div class="teams">
+      <div class="team">Team E</div>
+      <div class="vs">VS</div>
+      <div class="team">Team F</div>
+    </div>
+
+    <div class="odds">
+      <button class="odd" onclick="selectOdd(this, 'Team E Win', 2.00)">
+        <small>1</small>2.00
+      </button>
+
+      <button class="odd" onclick="selectOdd(this, 'Draw', 3.20)">
+        <small>X</small>3.20
+      </button>
+
+      <button class="odd" onclick="selectOdd(this, 'Team F Win', 1.95)">
+        <small>2</small>1.95
+      </button>
+    </div>
+  </div>
+
+
+  <div class="bet-slip">
+    <h2>🎟️ Bet Slip</h2>
+
+    <div id="selection" class="empty">
+      Select an odd above
+    </div>
+
+    <input
+      id="stake"
+      class="stake"
+      type="number"
+      placeholder="Enter stake"
+      min="1"
+      oninput="calculate()"
+    >
+
+    <p style="margin-top:12px;">
+      Total Odds:
+      <strong id="totalOdds">0.00</strong>
+    </p>
+
+    <p style="margin-top:8px;">
+      Possible Win:
+      <strong id="possibleWin">$0.00</strong>
+    </p>
+
+    <button class="place" onclick="placeBet()">
+      PLACE BET
+    </button>
+  </div>
+
+</div>
+
+<footer>
+  UGASKA BET © 2026 • DEMO WEBSITE
+</footer>
+
+
+<script>
+  let selectedOdd = 0;
+  let selectedName = "";
+
+  function selectOdd(button, name, odd) {
+
+    document.querySelectorAll(".odd").forEach(btn => {
+      btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    selectedOdd = odd;
+    selectedName = name;
+
+    document.getElementById("selection").innerHTML =
+      "<strong>" + name + "</strong><br>Odds: " + odd;
+
+    document.getElementById("totalOdds").innerText =
+      odd.toFixed(2);
+
+    calculate();
+  }
+
+  function calculate() {
+
+    let stake =
+      parseFloat(document.getElementById("stake").value) || 0;
+
+    let win = stake * selectedOdd;
+
+    document.getElementById("possibleWin").innerText =
+      "$" + win.toFixed(2);
+  }
+
+  function placeBet() {
+
+    let stake =
+      parseFloat(document.getElementById("stake").value) || 0;
+
+    if (!selectedOdd) {
+      alert("Please select an odd first.");
+      return;
+    }
+
+    if (stake <= 0) {
+      alert("Please enter a stake.");
+      return;
+    }
+
+    alert(
+      "Demo bet placed!\\n\\n" +
+      selectedName +
+      "\\nOdds: " +
+      selectedOdd +
+      "\\nStake: $" +
+      stake.toFixed(2)
+    );
+  }
+</script>
+
+</body>
+</html>
